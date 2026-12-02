@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project portal preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--sf:#fff;--ink:#16231f;--mu:#5d6b66;--ln:#dde3de;--side:#0f3d3e;--acc:#e8a317;--ok:#1f7a4d;--warn:#b86e00;--bad:#b3362b;--info:#2a62a8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1614;--sf:#162320;--ink:#e8efeb;--mu:#93a39c;--ln:#26362f;--side:#0a2a2b;--ok:#4cc58a;--warn:#f0b04a;--bad:#ee7b6f;--info:#7fb0ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1614;--sf:#162320;--ink:#e8efeb;--mu:#93a39c;--ln:#26362f;--side:#0a2a2b;--ok:#4cc58a;--warn:#f0b04a;--bad:#ee7b6f;--info:#7fb0ee;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:26px}h2{font-size:18px}h3{font-size:15px}
+button,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#e9f1ee;padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.brand{font:700 19px "Bricolage Grotesque",sans-serif;padding:0 8px}.brand i{font-style:normal;color:var(--acc)}
+.role{display:grid;grid-template-columns:1fr 1fr;background:#ffffff1a;border-radius:9px;padding:3px}
+.role button{border:0;background:none;color:#e9f1ee;padding:7px;border-radius:7px;cursor:pointer}
+.role button.on{background:var(--acc);color:#1b1500;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{background:none;border:0;color:#cfe0da;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer}
+.nav button:hover{background:#ffffff14}.nav button.on{background:#ffffff24;color:#fff;font-weight:600}
+.who{margin-top:auto;font-size:13px;color:#a9c2ba;padding:0 8px}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1100px;width:100%}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sub{color:var(--mu);margin:4px 0 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.card h3{margin-bottom:8px}
+.big{font:700 34px "Bricolage Grotesque",sans-serif;line-height:1}
+.mu{color:var(--mu)}.sm{font-size:13px}
+.btn{border:1px solid var(--ln);background:var(--sf);padding:7px 13px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--mu)}
+.btn.p{background:var(--side);border-color:var(--side);color:#fff}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#1b1500;font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+.cr{--c:var(--warn)}.sg{--c:var(--info)}.qs{--c:#7b4fb3}.bg{--c:var(--bad)}.gn{--c:var(--mu)}
+.s-Open{--c:var(--warn)}.s-Acknowledged{--c:var(--info)}.s-In-progress{--c:#7b4fb3}.s-Done,.h-ok,.s-Paid,.s-Approved{--c:var(--ok)}.s-Declined,.h-bad,.s-Overdue{--c:var(--bad)}.s-Pending,.s-Due,.h-risk,.s-Upcoming{--c:var(--warn)}.s-Changes-requested{--c:var(--bad)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln);margin:18px 0 20px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer;color:var(--mu);white-space:nowrap}
+.tabs button.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+.tabs em{font-style:normal;font-size:12px;background:var(--acc);color:#1b1500;border-radius:99px;padding:0 7px;margin-left:5px}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;background:var(--ok)}
+.track{display:flex;margin-top:14px}
+.step{flex:1;position:relative;padding-top:20px;font-size:12.5px;color:var(--mu);min-width:0}
+.step::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--ln)}
+.step::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--sf);border:3px solid var(--ln)}
+.step.done::before{background:var(--ok)}.step.done::after{background:var(--ok);border-color:var(--ok)}
+.step.now::after{border-color:var(--acc);background:var(--acc)}
+.step b{display:block;color:var(--ink);font-weight:600;padding-right:6px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:500}
+.tw{overflow-x:auto}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.stack>*+*{margin-top:12px}
+.pl{cursor:pointer;background:none;border:0;padding:0;text-align:left;color:var(--info);font-weight:600}
+textarea,select{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.rep{border-left:3px solid var(--ln);padding-left:12px;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:4px 12px;cursor:pointer}
+.chips button.on{background:var(--side);color:#fff;border-color:var(--side)}
+.empty{text-align:center;padding:36px 16px;color:var(--mu)}
+ul.tick{list-style:none;padding:0;margin:0}ul.tick li{padding:5px 0 5px 24px;position:relative}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+ul.x li::before{content:"✕";color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.nav{flex-direction:row;flex-wrap:wrap}.who{display:none}.brand{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">Client<i>.</i>Desk</div>
+    <div class="role"><button data-role="admin">Admin</button><button data-role="client">Client</button></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="who" id="who"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TZS=n=>'TZS '+n.toLocaleString('en-US');
+const cls=s=>s.replace(/\s/g,'-');
+const TYPES=['Change Request','Suggestion','Question','Bug','General'];
+const TC={'Change Request':'cr','Suggestion':'sg','Question':'qs','Bug':'bg','General':'gn'};
+const STAT=['Open','Acknowledged','In progress','Done','Declined'];
+const clients=[
+ {id:1,name:'Amani Hardware',contact:'Neema Mushi',email:'neema@amanihardware.co.tz',st:'Active'},
+ {id:2,name:'Pwani Coffee Roasters',contact:'Hassan Juma',email:'hassan@pwanicoffee.co.tz',st:'Active'},
+ {id:3,name:'Kilele Logistics',contact:'Daudi Kweka',email:'daudi@kilele.co.tz',st:'Invited'}];
+const projects=[
+{id:1,cid:1,name:'Online hardware store',type:'Website',pct:78,health:'On track',due:'28 Feb 2027',budget:4800000,
+ scope:{ver:'Version 2, accepted by Neema Mushi on 12 Nov 2026',acc:true,
+  obj:['Let customers browse and order hardware online','Cut phone orders by half within three months','Manage stock from one admin screen'],
+  inc:['Product catalogue with search and filters','Cart and checkout with mobile money','Order management for staff','Five content pages'],
+  exc:['Product photography','Delivery tracking','Native mobile app']},
+ ms:[['Discovery','20 Oct','done'],['Design','15 Nov','done'],['Development','20 Jan','now'],['Content and testing','10 Feb','todo'],['Launch','28 Feb','todo']],
+ upd:[{t:'Checkout flow working on staging',d:'28 Nov',x:'Customers can now add items, pay with mobile money and receive an order confirmation. Next up is the staff order screen.'},
+      {t:'Product catalogue complete',d:'14 Nov',x:'All 420 products are imported with categories and filters. Search is fast and works on phones.'},
+      {t:'Design approved',d:'6 Nov',x:'Final homepage and product page designs were signed off. Development starts Monday.'}],
+ com:[{type:'Change Request',st:'Open',who:'Neema Mushi',d:'29 Nov',x:'Can we add a “Request a quote” button for bulk orders on the product page?',rep:[]},
+      {type:'Suggestion',st:'Acknowledged',who:'Neema Mushi',d:'27 Nov',x:'It would help to show stock levels on each product so customers know what is available.',rep:[['You','Good idea. I will include a simple “In stock” label in this phase.']]},
+      {type:'Bug',st:'Done',who:'Neema Mushi',d:'20 Nov',x:'The price on the cement bags shows without the thousands separator.',rep:[['You','Fixed and deployed to staging.']]}],
+ apr:[{t:'Checkout and payment screens',st:'Pending'},{t:'Staff order screen',st:'Pending'},{t:'Homepage design',st:'Approved'}],
+ files:[['Signed agreement.pdf','340 KB','You'],['Homepage design v3.pdf','2.1 MB','You'],['Brand logo.zip','1.4 MB','Neema Mushi'],['Product list.xlsx','86 KB','Neema Mushi']],
+ pay:[['Deposit (40%)',1920000,'20 Oct','Paid'],['Milestone: design',1440000,'15 Nov','Paid'],['Milestone: development',960000,'20 Jan','Due'],['Final payment',480000,'28 Feb','Upcoming']],
+ wait:['Send the final product descriptions for 40 items','Review and approve the checkout screens']},
+{id:2,cid:2,name:'Wholesale ordering app',type:'Web app',pct:35,health:'At risk',due:'30 Mar 2027',budget:7200000,
+ scope:{ver:'Version 1, waiting for acceptance',acc:false,obj:['Let cafés reorder beans without calling','Track orders and invoices in one place'],inc:['Customer login','Reorder history','Invoice downloads'],exc:['Payment processing','Inventory forecasting']},
+ ms:[['Discovery','1 Nov','done'],['Design','5 Dec','now'],['Development','20 Feb','todo'],['Launch','30 Mar','todo']],
+ upd:[{t:'Design direction shared',d:'30 Nov',x:'Two layout options for the reorder screen are ready for review.'}],
+ com:[{type:'Question',st:'Open',who:'Hassan Juma',d:'1 Dec',x:'Will cafés be able to share one login between staff?',rep:[]}],
+ apr:[{t:'Reorder screen design',st:'Pending'}],files:[['Signed agreement.pdf','310 KB','You']],
+ pay:[['Deposit (40%)',2880000,'1 Nov','Overdue'],['Milestone: design',2160000,'5 Dec','Upcoming']],wait:['Accept the project scope','Pay the deposit invoice']},
+{id:3,cid:1,name:'Customer loyalty app',type:'Mobile app',pct:8,health:'On track',due:'30 Jun 2027',budget:6000000,
+ scope:{ver:'Draft',acc:false,obj:['Reward repeat customers with points'],inc:[],exc:[]},
+ ms:[['Discovery','15 Dec','now'],['Design','20 Jan','todo'],['Build','20 Apr','todo'],['Launch','30 Jun','todo']],
+ upd:[],com:[],apr:[],files:[],pay:[],wait:[]}];
+const S={role:'admin',view:'dashboard',pid:null,tab:'overview',chip:'All'};
+const P=id=>projects.find(p=>p.id==id);
+const CL=id=>clients.find(c=>c.id==id);
+const mine=()=>S.role==='admin'?projects:projects.filter(p=>p.cid===1);
+const openC=p=>p.com.filter(c=>c.st==='Open'||c.st==='Acknowledged'||c.st==='In progress').length;
+const pendA=p=>p.apr.filter(a=>a.st==='Pending').length;
+const dueP=p=>p.pay.filter(x=>x[3]==='Due'||x[3]==='Overdue').length;
+const B=(t,c)=>`<span class="badge ${c}">${esc(t)}</span>`;
+const H=p=>B(p.health,p.health==='On track'?'h-ok':'h-risk');
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+function nav(){
+  const items=S.role==='admin'?[['dashboard','Dashboard'],['clients','Clients'],['projects','Projects'],['inbox','Inbox'],['invoices','Invoices'],['templates','Templates']]:[['projects','My projects']];
+  document.getElementById('nav').innerHTML=items.map(([k,l])=>`<button data-nav="${k}" class="${S.view===k?'on':''}">${l}</button>`).join('');
+  document.querySelectorAll('[data-role]').forEach(b=>b.classList.toggle('on',b.dataset.role===S.role));
+  document.getElementById('who').textContent=S.role==='admin'?'Signed in as you (admin)':'Neema Mushi, Amani Hardware';
+}
+function head(t,s,a=''){return `<div class="hd"><div><h1>${t}</h1><p class="sub">${s}</p></div><div>${a}</div></div>`}
+function projCard(p){return `<div class="card stack"><div class="row"><h3>${esc(p.name)}</h3>${H(p)}</div><div class="mu sm">${p.type}${S.role==='admin'?' · '+esc(CL(p.cid).name):''} · due ${p.due}</div><div class="bar"><b style="width:${p.pct}%"></b></div><div class="row sm"><span>${p.pct}% complete</span><button class="pl" data-open="${p.id}">Open project</button></div></div>`}
+function dashboard(){
+  const ps=projects,oc=ps.reduce((n,p)=>n+openC(p),0),pa=ps.reduce((n,p)=>n+pendA(p),0);
+  const out=ps.reduce((n,p)=>n+p.pay.filter(x=>x[3]==='Due'||x[3]==='Overdue').reduce((m,x)=>m+x[1],0),0);
+  const att=[];
+  ps.forEach(p=>{p.com.filter(c=>c.st==='Open').forEach(c=>att.push([p,c.type,c.x]));p.pay.filter(x=>x[3]==='Overdue').forEach(x=>att.push([p,'Overdue',x[0]+' · '+TZS(x[1])]));p.apr.filter(a=>a.st==='Pending').forEach(a=>att.push([p,'Waiting',a.t+' needs approval']))});
+  return head('Good morning','Here is what needs you today.',`<button class="btn a" data-act="toast" data-m="New project form would open here">New project</button>`)+
+  `<div class="grid"><div class="card"><div class="mu sm">Active projects</div><div class="big">${ps.length}</div></div><div class="card"><div class="mu sm">Open client comments</div><div class="big">${oc}</div></div><div class="card"><div class="mu sm">Approvals pending</div><div class="big">${pa}</div></div><div class="card"><div class="mu sm">Payments outstanding</div><div class="big" style="font-size:24px;padding-top:6px">${TZS(out)}</div></div></div>
+  <h2 style="margin:26px 0 10px">Needs attention</h2><div class="card tw"><table>${att.map(([p,t,x])=>`<tr><td>${B(t,TC[t]||(t==='Overdue'?'s-Overdue':'s-Pending'))}</td><td>${esc(x)}</td><td class="mu sm">${esc(p.name)}</td><td><button class="pl" data-open="${p.id}">Open</button></td></tr>`).join('')}</table></div>
+  <h2 style="margin:26px 0 10px">Projects</h2><div class="grid">${ps.map(projCard).join('')}</div>`}
+function clientsV(){return head('Clients','People who can sign in to their portal.',`<button class="btn a" data-act="toast" data-m="Invite email would be sent">Invite client</button>`)+`<div class="card tw"><table><tr><th>Client</th><th>Contact</th><th>Projects</th><th>Access</th></tr>${clients.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.contact)}<div class="mu sm">${esc(c.email)}</div></td><td>${projects.filter(p=>p.cid===c.id).length}</td><td>${B(c.st,c.st==='Active'?'s-Done':'s-Pending')}</td></tr>`).join('')}</table></div>`}
+function projectsV(){const m=mine();return head(S.role==='admin'?'Projects':'My projects',S.role==='admin'?'All work across your clients.':'Everything about your projects in one place.')+`<div class="grid">${m.map(projCard).join('')}</div>`}
+function inbox(){
+  const all=[];projects.forEach(p=>p.com.forEach(c=>all.push([p,c])));
+  const f=all.filter(([p,c])=>S.chip==='All'||c.type===S.chip);
+  return head('Inbox','Every client comment, across all projects.')+`<div class="chips">${['All',...TYPES].map(t=>`<button data-chip="${t}" class="${S.chip===t?'on':''}">${t}</button>`).join('')}</div>
+  <div class="card">${f.length?f.map(([p,c])=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--ln)"><div style="flex:1;min-width:220px">${B(c.type,TC[c.type])} <span class="mu sm">${esc(p.name)} · ${c.d}</span><div>${esc(c.x)}</div></div>${B(c.st,'s-'+cls(c.st))}<button class="pl" data-open="${p.id}" data-tab="feedback">Reply</button></div>`).join(''):'<div class="empty">No comments of this type yet.</div>'}</div>`}
+function invoices(){const r=[];projects.forEach(p=>p.pay.forEach(x=>r.push([p,x])));return head('Invoices','Payment schedules from every project.')+`<div class="card tw"><table><tr><th>Project</th><th>Item</th><th>Amount</th><th>Due</th><th>Status</th></tr>${r.map(([p,x])=>`<tr><td>${esc(p.name)}</td><td>${x[0]}</td><td>${TZS(x[1])}</td><td>${x[2]}</td><td>${B(x[3],'s-'+x[3])}</td></tr>`).join('')}</table></div>`}
+function templates(){const t=[['Business website','5 milestones · 12 onboarding items'],['E-commerce store','6 milestones · 15 onboarding items'],['Web app MVP','5 milestones · 9 onboarding items'],['Mobile app','6 milestones · 11 onboarding items']];return head('Templates','Start a new project with milestones and checklists filled in.')+`<div class="grid">${t.map(x=>`<div class="card stack"><h3>${x[0]}</h3><div class="mu sm">${x[1]}</div><button class="btn" data-act="toast" data-m="New project created from template">Use template</button></div>`).join('')}</div>`}
+function track(p){return `<div class="track">${p.ms.map(m=>`<div class="step ${m[2]}"><b>${m[0]}</b>${m[1]}</div>`).join('')}</div>`}
+function tOverview(p){
+  const a=S.role==='admin',nx=p.pay.find(x=>x[3]==='Due'||x[3]==='Overdue'||x[3]==='Upcoming');
+  return `<div class="stack"><div class="card"><div class="row"><h3>Progress</h3><span class="big" style="font-size:26px">${p.pct}%</span></div><div class="bar"><b style="width:${p.pct}%"></b></div>${track(p)}</div>
+  <div class="grid">
+  <div class="card"><h3>${a?'Waiting on the client':'Waiting on you'}</h3>${p.wait.length?`<ul class="tick" style="--x:1">${p.wait.map(w=>`<li style="padding-left:0;list-style:disc inside">${esc(w)}</li>`).join('')}</ul>`:'<span class="mu sm">Nothing right now.</span>'}</div>
+  <div class="card"><h3>Latest update</h3>${p.upd[0]?`<b>${esc(p.upd[0].t)}</b><div class="mu sm">${p.upd[0].d}</div><button class="pl sm" data-tab="updates">All updates</button>`:'<span class="mu sm">No updates yet.</span>'}</div>
+  <div class="card"><h3>Open feedback</h3><div class="big">${openC(p)}</div><button class="pl sm" data-tab="feedback">View comments</button></div>
+  <div class="card"><h3>Next payment</h3>${nx?`<b>${TZS(nx[1])}</b><div class="mu sm">${nx[0]} · ${nx[2]}</div> ${B(nx[3],'s-'+nx[3])}`:'<span class="mu sm">No payments scheduled.</span>'}</div></div></div>`}
+function tScope(p){const s=p.scope,a=S.role==='admin';
+  return `<div class="stack"><div class="row card"><div><b>${esc(s.ver)}</b></div>${a?'<button class="btn" data-act="toast" data-m="Scope editor would open">Edit scope</button>':(s.acc?B('Accepted','s-Done'):'<button class="btn a" data-act="accept">Accept scope</button>')}</div>
+  <div class="grid"><div class="card"><h3>Objectives</h3><ul class="tick">${s.obj.map(x=>`<li>${esc(x)}</li>`).join('')||'<span class="mu sm">None yet.</span>'}</ul></div>
+  <div class="card"><h3>Included</h3><ul class="tick">${s.inc.map(x=>`<li>${esc(x)}</li>`).join('')||'<span class="mu sm">None yet.</span>'}</ul></div>
+  <div class="card"><h3>Not included</h3><ul class="tick x">${s.exc.map(x=>`<li>${esc(x)}</li>`).join('')||'<span class="mu sm">None yet.</span>'}</ul></div></div></div>`}
+function tUpdates(p){const a=S.role==='admin';
+  return `<div class="stack">${a?`<div class="row"><span class="mu sm">Updates stay hidden from the client until you publish them.</span><button class="btn a" data-act="toast" data-m="Update editor would open">New update</button></div>`:''}${p.upd.map(u=>`<div class="card"><div class="row"><h3>${esc(u.t)}</h3><span class="mu sm">${u.d}</span></div><p>${esc(u.x)}</p>${a?B('Published','s-Done'):''}</div>`).join('')||'<div class="card empty">No updates yet. The first one will show up here.</div>'}</div>`}
+function tFeedback(p){const a=S.role==='admin';
+  const form=a?'':`<div class="card stack"><h3>Leave a comment</h3><select id="ctype">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><textarea id="ctext" rows="3" placeholder="What would you like us to know?"></textarea><button class="btn p" data-act="post">Post comment</button></div>`;
+  return `<div class="stack">${form}${p.com.map((c,i)=>`<div class="card"><div class="row">${B(c.type,TC[c.type])}${a?`<select data-st="${i}" style="width:auto">${STAT.map(s=>`<option ${s===c.st?'selected':''}>${s}</option>`).join('')}</select>`:B(c.st,'s-'+cls(c.st))}</div><p style="margin:8px 0 2px">${esc(c.x)}</p><div class="mu sm">${esc(c.who)} · ${c.d}</div>${c.rep.map(r=>`<div class="rep"><b>${esc(r[0])}</b><div>${esc(r[1])}</div></div>`).join('')}${a?`<div class="row" style="margin-top:10px"><textarea rows="1" id="r${i}" placeholder="Write a reply" style="flex:1"></textarea><button class="btn" data-act="reply" data-i="${i}">Reply</button></div>`:''}</div>`).join('')||'<div class="card empty">No comments yet.</div>'}</div>`}
+function tApprovals(p){const a=S.role==='admin';
+  return `<div class="stack">${a?'<div class="row"><span class="mu sm">Approving locks that version.</span><button class="btn a" data-act="toast" data-m="Approval request sent">Request approval</button></div>':''}${p.apr.map((x,i)=>`<div class="card row"><div><b>${esc(x.t)}</b></div><div>${x.st==='Pending'&&!a?`<button class="btn p" data-act="approve" data-i="${i}">Approve</button> <button class="btn" data-act="changes" data-i="${i}">Request changes</button>`:B(x.st,'s-'+cls(x.st))}</div></div>`).join('')||'<div class="card empty">Nothing is waiting for sign-off.</div>'}</div>`}
+function tFiles(p){return `<div class="stack"><div class="row"><span class="mu sm">Shared documents and assets.</span><button class="btn a" data-act="toast" data-m="File picker would open">Upload file</button></div>${p.files.length?`<div class="card tw"><table><tr><th>Name</th><th>Size</th><th>Added by</th><th></th></tr>${p.files.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td><td><button class="pl" data-act="toast" data-m="Download started">Download</button></td></tr>`).join('')}</table></div>`:'<div class="card empty">No files yet.</div>'}</div>`}
+function tPayments(p){const a=S.role==='admin';return p.pay.length?`<div class="card tw"><table><tr><th>Item</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>${p.pay.map((x,i)=>`<tr><td>${x[0]}</td><td>${TZS(x[1])}</td><td>${x[2]}</td><td>${B(x[3],'s-'+x[3])}</td><td>${a?(x[3]==='Paid'?'':`<button class="pl" data-act="paid" data-i="${i}">Mark paid</button>`):'<button class="pl" data-act="toast" data-m="Invoice PDF downloaded">Invoice</button>'}</td></tr>`).join('')}</table></div>`:'<div class="card empty">No payment schedule yet.</div>'}
+function tHandover(p){
+  if(p.pct<75)return '<div class="card empty"><h3>Handover opens near launch</h3><p>Launch checklist, access details and documentation will appear here once the project reaches testing.</p></div>';
+  return `<div class="grid"><div class="card"><h3>Launch checklist</h3><ul class="tick"><li>Domain pointed</li><li>SSL certificate active</li><li>Business email set up</li><li>Analytics connected</li></ul></div><div class="card stack"><h3>Go-live sign-off</h3><p class="mu sm">Confirm you have tested the site and are happy to launch.</p>${S.role==='admin'?B('Waiting for client','s-Pending'):'<button class="btn a" data-act="toast" data-m="Signed off. Launch is confirmed">Sign off launch</button>'}</div></div>`}
+const TABS=[['overview','Overview',tOverview],['scope','Scope',tScope],['updates','Updates',tUpdates],['feedback','Feedback',tFeedback],['approvals','Approvals',tApprovals],['files','Files',tFiles],['payments','Payments',tPayments],['handover','Handover',tHandover]];
+function project(){
+  const p=P(S.pid),a=S.role==='admin';
+  const cnt={feedback:openC(p),approvals:pendA(p),payments:dueP(p)};
+  const t=TABS.find(x=>x[0]===S.tab);
+  return `<button class="pl sm" data-nav="projects">← All projects</button>`+head(esc(p.name),`${p.type}${a?' · '+esc(CL(p.cid).name):''} · due ${p.due}${a?' · budget '+TZS(p.budget):''}`,H(p))+
+  `<div class="tabs">${TABS.map(x=>`<button data-tab="${x[0]}" class="${S.tab===x[0]?'on':''}">${x[1]}${cnt[x[0]]?`<em>${cnt[x[0]]}</em>`:''}</button>`).join('')}</div>${t[2](p)}`}
+function render(){
+  nav();
+  const v={dashboard,clients:clientsV,projects:projectsV,inbox,invoices,templates,project}[S.view];
+  document.getElementById('main').innerHTML=v();
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-role]');
+  if(r){S.role=r.dataset.role;S.view=S.role==='admin'?'dashboard':'projects';render();return}
+  const n=e.target.closest('[data-nav]');if(n){S.view=n.dataset.nav;render();return}
+  const o=e.target.closest('[data-open]');if(o){S.view='project';S.pid=+o.dataset.open;S.tab=o.dataset.tab||'overview';render();window.scrollTo(0,0);return}
+  const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;render();return}
+  const c=e.target.closest('[data-chip]');if(c){S.chip=c.dataset.chip;render();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const p=P(S.pid),i=+a.dataset.i,k=a.dataset.act;
+  if(k==='toast')toast(a.dataset.m);
+  if(k==='accept'){p.scope.acc=true;toast('Scope accepted and recorded');render()}
+  if(k==='approve'){p.apr[i].st='Approved';toast('Approved. This version is locked');render()}
+  if(k==='changes'){p.apr[i].st='Changes requested';toast('Your request was sent');render()}
+  if(k==='paid'){p.pay[i][3]='Paid';toast('Marked as paid');render()}
+  if(k==='post'){const x=document.getElementById('ctext').value.trim();if(!x){toast('Write a comment first');return}p.com.unshift({type:document.getElementById('ctype').value,st:'Open',who:'Neema Mushi',d:'Today',x,rep:[]});toast('Comment posted');render()}
+  if(k==='reply'){const x=document.getElementById('r'+i).value.trim();if(!x){toast('Write a reply first');return}p.com[i].rep.push(['You',x]);toast('Reply sent');render()}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.st!==undefined){P(S.pid).com[+e.target.dataset.st].st=e.target.value;toast('Status updated');render()}});
+render();
+</script>
+</body>
+</html>
