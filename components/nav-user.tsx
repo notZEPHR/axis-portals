@@ -24,7 +24,7 @@ import {gooeyToast} from "@/components/ui/goey-toaster";
 
 // type User = typeof user.$inferSelect
 
-type User = { firstName: string, lastName: string, email: string }
+type User = { id: string, firstName: string, lastName: string, email: string, image?: string }
 
 const UserInfo = ({ user }: { user: User })=> {
   const name = `${user?.firstName} ${user?.lastName}`
@@ -34,6 +34,7 @@ const UserInfo = ({ user }: { user: User })=> {
         <div className="relative">
           <Avatar className="size-9">
             {/*<AvatarImage src={getAvatarUrl(user.image)} alt={name} />*/}
+            <AvatarImage src={user.image} alt={name} />
             <AvatarFallback>
               {name.trim().split(/\s+/).filter(Boolean).map((word) => word[0]).join("").toUpperCase()}
             </AvatarFallback>
@@ -94,6 +95,7 @@ export const NavUser = ({ user }: { user: User }) => {
               <div className="relative shrink-0 group-data-[collapsible=icon]:size-8">
                 <Avatar className="size-9 group-data-[collapsible=icon]:!size-8">
                   {/*<AvatarImage src={getAvatarUrl(user?.image)} alt={name} />*/}
+                  <AvatarImage src={user?.image} alt={name} />
                   <AvatarFallback className="group-data-[collapsible=icon]:text-xs">
                     {name.trim().split(/\s+/).filter(Boolean).map((word) => word[0]).join("").toUpperCase()}
                   </AvatarFallback>
@@ -111,7 +113,7 @@ export const NavUser = ({ user }: { user: User }) => {
                 side="top"
                 align="start"
                 sideOffset={8}
-                className="w-(--anchor-width) min-w-56 rounded-xl"
+                className="styled-shape rounded-lg w-(--anchor-width) min-w-56 bg-sidebar"
             >
               {/* header: avatar, name, email */}
               <div className="flex items-center gap-3 px-2 py-2">
@@ -121,7 +123,7 @@ export const NavUser = ({ user }: { user: User }) => {
               <DropdownMenuSeparator />
 
               <DropdownMenuItem
-                  render={<Link href="/profile" onClick={() => isMobile && setOpenMobile(false)} />}
+                  render={<Link href={`/admin/${user.id}/profile`} onClick={() => isMobile && setOpenMobile(false)} />}
                   className="gap-2 cursor-pointer"
               >
                 <UserRound />

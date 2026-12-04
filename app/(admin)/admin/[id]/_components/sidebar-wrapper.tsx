@@ -12,6 +12,7 @@ import {
 import {useUIStore} from "@/lib/store/ui-store";
 import PortalLoader from "@/components/portal-loader";
 import {usePathname} from "next/navigation";
+import NotificationDialog from "@/components/notification-dialog";
 
 interface SidebarWrapperProps {
     children: React.ReactNode;
@@ -37,19 +38,23 @@ const SidebarWrapperContent = ({children}: SidebarWrapperProps) => {
         <SidebarProvider>
             <AppSidebar />
             <SidebarInset className="h-svh overflow-hidden">
-                <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4">
-                    <SidebarTrigger className="-ml-1" />
-                    <Separator
-                        orientation="vertical"
-                        className="mr-2 data-[orientation=vertical]:h-4 my-auto"
-                    />
-                    <Breadcrumb>
-                        <BreadcrumbList>
-                            <BreadcrumbItem>
-                                <BreadcrumbPage>{pageName}</BreadcrumbPage>
-                            </BreadcrumbItem>
-                        </BreadcrumbList>
-                    </Breadcrumb>
+                <header className="flex h-16 shrink-0 shadow-md items-center justify-between gap-2 border-b bg-background px-4">
+                    <div className="flex items-center gap-2">
+                        <SidebarTrigger className="-ml-1" />
+                        <Separator
+                            orientation="vertical"
+                            className="mr-2 data-[orientation=vertical]:h-4 my-auto"
+                        />
+                        <Breadcrumb>
+                            <BreadcrumbList>
+                                <BreadcrumbItem>
+                                    <BreadcrumbPage>{pageName}</BreadcrumbPage>
+                                </BreadcrumbItem>
+                            </BreadcrumbList>
+                        </Breadcrumb>
+                    </div>
+
+                    <NotificationDialog />
                 </header>
                 <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
                     {children}

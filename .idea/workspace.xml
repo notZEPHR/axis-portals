@@ -5,32 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7753e831-a728-4200-8252-aa27d6e730ae" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/sidebar-wrapper.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/clients/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/invoices/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/layout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/messages/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/projects/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/settings/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/forbidden.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/not-found.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/unauthorized.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/network/offline-banner.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/portal-loader.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/providers/network-provider.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/providers/tanstack-provider.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/ui/goey-toaster.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/use-online-status.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/store/ui-store.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/types/api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/app/globals.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/attention-table.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/dashboard-component.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/data-table.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/pagination.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/project-categories.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/revenue-chart.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/stat-card.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/custom-tooltip.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/global-skeletons.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/notification-dialog.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/section-header.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/status-badge.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/constants/utils.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/types/utils.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/sidebar-wrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/_components/sidebar-wrapper.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/(admin)/admin/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/(admin)/admin/[id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/app-sidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/app-sidebar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/client-switcher.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/client-switcher.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/nav-user.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/nav-user.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/utils.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-lock.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/file.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/globe.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/next.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/window.svg" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,13 +40,14 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="17" />
+    <option name="cachedIndexableFilesCount" value="81" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -57,67 +60,67 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.987060960953809" />
-      <entry key="MS500" value="3.875457271536869" />
-      <entry key="S2" value="4.674170543870446" />
-      <entry key="S5" value="4.865584866265866" />
-      <entry key="S10" value="4.9320917680318725" />
-      <entry key="S30" value="5.022186129404919" />
-      <entry key="S60" value="5.736344764829413" />
-      <entry key="M2" value="8.746275557856492" />
-      <entry key="M5" value="19.33981007546123" />
-      <entry key="M10" value="35.40734016278613" />
-      <entry key="M15" value="49.70565044851226" />
-      <entry key="M30" value="84.78897897212623" />
-      <entry key="H1" value="127.29154744913255" />
-      <entry key="H2" value="164.2924397093092" />
-      <entry key="H4" value="189.5154349669941" />
-      <entry key="D1" value="215.2442940556507" />
-      <entry key="W1" value="220.1642089138431" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000059280965907" />
+      <entry key="S5" value="1.008149144686165" />
+      <entry key="S10" value="1.101761219938816" />
+      <entry key="S30" value="2.1877523181078744" />
+      <entry key="S60" value="4.120325765223294" />
+      <entry key="M2" value="7.020732815046119" />
+      <entry key="M5" value="14.49678329215121" />
+      <entry key="M10" value="25.399673250213787" />
+      <entry key="M15" value="34.164038933525816" />
+      <entry key="M30" value="53.325857757347585" />
+      <entry key="H1" value="74.64966852450608" />
+      <entry key="H2" value="92.35328049884174" />
+      <entry key="H4" value="111.52770023455248" />
+      <entry key="D1" value="447.6638839013243" />
+      <entry key="W1" value="756.8159206573606" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.409813834210003E-284" />
-      <entry key="S2" value="1.525090374443855E-71" />
-      <entry key="S5" value="4.71351039965661E-29" />
-      <entry key="S10" value="6.936370613560473E-15" />
-      <entry key="S30" value="2.82515568595999E-5" />
-      <entry key="S60" value="0.010822386552402625" />
-      <entry key="M2" value="0.24332306783712912" />
-      <entry key="M5" value="1.6475597320251583" />
-      <entry key="M10" value="3.1451135449580914" />
-      <entry key="M15" value="3.928138936560569" />
-      <entry key="M30" value="5.017385929447286" />
-      <entry key="H1" value="5.814260577631462" />
-      <entry key="H2" value="6.339392809465227" />
-      <entry key="H4" value="6.649417580919025" />
-      <entry key="D1" value="6.938408838808" />
-      <entry key="W1" value="6.991118889896869" />
+      <entry key="MS100" value="1.4575007887984132E-7" />
+      <entry key="MS500" value="0.04293102139350749" />
+      <entry key="S2" value="0.5021998147896348" />
+      <entry key="S5" value="1.0250753636454157" />
+      <entry key="S10" value="1.4246885314185636" />
+      <entry key="S30" value="2.067357051164792" />
+      <entry key="S60" value="2.4388514956394767" />
+      <entry key="M2" value="2.829914065547841" />
+      <entry key="M5" value="3.614832253934039" />
+      <entry key="M10" value="4.5476952932536445" />
+      <entry key="M15" value="5.36470645308996" />
+      <entry key="M30" value="7.1664894742342575" />
+      <entry key="H1" value="8.952272411171153" />
+      <entry key="H2" value="10.269387121945583" />
+      <entry key="H4" value="11.353504468437539" />
+      <entry key="D1" value="24.000064154967934" />
+      <entry key="W1" value="35.29969021697716" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.938700987792144" />
-      <entry key="MS500" value="3.854508575457109" />
-      <entry key="S2" value="4.667730518797069" />
-      <entry key="S5" value="4.862893389629573" />
-      <entry key="S10" value="4.930725964547225" />
-      <entry key="S30" value="5.021749334834973" />
-      <entry key="S60" value="5.746693042591261" />
-      <entry key="M2" value="8.986562729187613" />
-      <entry key="M5" value="20.976446031170127" />
-      <entry key="M10" value="38.53880499186588" />
-      <entry key="M15" value="53.62018223490248" />
-      <entry key="M30" value="89.7947887179665" />
-      <entry key="H1" value="133.09766260842832" />
-      <entry key="H2" value="170.62688309793876" />
-      <entry key="H4" value="196.16210639419214" />
-      <entry key="D1" value="222.18220198755995" />
-      <entry key="W1" value="227.1552551066658" />
+      <entry key="MS100" value="3.8844593757657195E-4" />
+      <entry key="MS500" value="0.22102656858317762" />
+      <entry key="S2" value="1.0358245296066277" />
+      <entry key="S5" value="1.7286580710075825" />
+      <entry key="S10" value="2.313540105740647" />
+      <entry key="S30" value="4.105465217564076" />
+      <entry key="S60" value="6.431494570617659" />
+      <entry key="M2" value="9.75313213761596" />
+      <entry key="M5" value="18.051863651777577" />
+      <entry key="M10" value="29.906128004219067" />
+      <entry key="M15" value="39.49531093092097" />
+      <entry key="M30" value="60.469455195542395" />
+      <entry key="H1" value="83.58737875798225" />
+      <entry key="H2" value="102.61418659176343" />
+      <entry key="H4" value="122.87638907297077" />
+      <entry key="D1" value="471.66183845909734" />
+      <entry key="W1" value="792.1151467721185" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 1,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3MvpBrkjvuZBFporPu8CcUyxaF2" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -126,35 +129,55 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.preferred.runtime.type.id": "node",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/client-admin-portal",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\client-admin-portal\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
+    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/axis-portals&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\axis-portals\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\axis-portals\public" />
+      <recent name="C:\axis-portals\public\images" />
       <recent name="C:\client-admin-portal\app\(admin)\admin\[id]" />
       <recent name="C:\client-admin-portal\app\(root)" />
     </key>
+  </component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -171,6 +194,8 @@
       <option name="presentableId" value="Default" />
       <updated>1796240763266</updated>
       <workItem from="1796240764378" duration="8238000" />
+      <workItem from="1796249175915" duration="4397000" />
+      <workItem from="1796326485040" duration="22259000" />
     </task>
     <servers />
   </component>
