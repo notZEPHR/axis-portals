@@ -64,7 +64,7 @@ export function ClientSwitcher({ clients, onClientChange }: ClientSwitcherProps)
                 render={
                   <SidebarMenuButton
                       size="lg"
-                      className="styled-shape rounded-lg bg-sidebar data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
+                      className="styled-shape rounded-lg bg-sidebar data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground cursor-pointer"
                   />
                 }
             >
@@ -104,7 +104,7 @@ export function ClientSwitcher({ clients, onClientChange }: ClientSwitcherProps)
                             disabled={!isOnline}
                             onClick={() => handleSwitch(client)}
                             className={cn(
-                                "gap-2.5 rounded-lg px-2.5 py-2",
+                                "gap-2.5 rounded-lg px-2.5 py-2 cursor-pointer",
                                 client.id === activeClient?.id && "bg-muted/60"
                             )}
                         >
@@ -132,7 +132,7 @@ export function ClientSwitcher({ clients, onClientChange }: ClientSwitcherProps)
               <DropdownMenuGroup>
                 <DropdownMenuItem
                     onClick={() => setDialogOpen(true)}
-                    className="gap-2 rounded-lg px-2.5 py-2 text-xs text-muted-foreground"
+                    className="gap-2 rounded-lg px-2.5 py-2 text-xs text-muted-foreground cursor-pointer"
                 >
                   <PlusIcon size={11} /> New client
                 </DropdownMenuItem>
