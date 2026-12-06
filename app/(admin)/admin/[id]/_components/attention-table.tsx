@@ -1,4 +1,4 @@
-import DataTable from "@/app/(admin)/admin/[id]/_components/data-table";
+import DataTable from "@/components/data-table";
 import StatusBadge from "@/components/status-badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {useQuery} from "@tanstack/react-query";

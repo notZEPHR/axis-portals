@@ -15,7 +15,7 @@ import {
 import {getAdminNavItems} from "@/lib/utils";
 
 // This is sample data.
-const user = { id:"1", firstName: "Zachariah", lastName: "Rodrick", email: "zachariahrodrick@gmail.com", image: "/avatar.jpg" }
+const user = { id:"1", firstName: "Zachariah", lastName: "Rodrick", email: "zachariahrodrick@gmail.com", image: "/images/avatar.jpg" }
 const navItems = getAdminNavItems(user.id)
 
 // const clients = [

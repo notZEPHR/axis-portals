@@ -8,3 +8,5 @@ export type Notification = {
     time: string | Date;
     read: boolean;
 }
+
+export type ClientStatus = "active" | "inactive" | "invited";

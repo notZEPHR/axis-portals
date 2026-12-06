@@ -8,3 +8,12 @@ export const getStats = () => {
         { key: "outstanding",  title: "Total Outstanding",  changeLabel: "vs last month",  icon: AlertTriangle, accent: false, type: "number" },
     ]
 }
+
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+export const CLIENT_FILTERS = [
+    { label: "All", value: "all" },
+    { label: "Active", value: "active" },
+    { label: "Inactive", value: "inactive" },
+    { label: "Invited", value: "invited" },
+]

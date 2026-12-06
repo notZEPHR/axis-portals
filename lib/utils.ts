@@ -62,3 +62,16 @@ export const formatTimeAgo = (timestamp?: string | Date) => {
     const years = Math.floor(diff / 31536000);
     return `${years} year${years > 1 ? "s" : ""} ago`;
 };
+
+type FormatDateOptions = {
+    timeStyle?: Intl.DateTimeFormatOptions["timeStyle"];
+}
+export const formatDate = (date: Date | null, options?: FormatDateOptions) => {
+    if (!date) return "-";
+
+    const {timeStyle} = options ?? {};
+    return new Intl.DateTimeFormat("en-US", {
+        dateStyle: "medium",
+        ...(timeStyle && {timeStyle}),
+    }).format(new Date(date));
+}
