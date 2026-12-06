@@ -1,7 +1,8 @@
+import ClientsWrapper from "./_components/clients-wrapper";
 
 const Page = () => {
     return (
-        <div>Clients Page</div>
+        <ClientsWrapper />
     )
 }
 export default Page

@@ -1,6 +1,7 @@
 import {Skeleton} from "@/components/ui/skeleton";
 import {Button} from "@/components/ui/button";
-import { ChevronRight, Lock, Smartphone, Key } from "lucide-react";
+import {ChevronRight, Lock, Smartphone, Key, Search, CalendarDays, ChevronDown, Download} from "lucide-react";
+import { Input } from "./ui/input";
 
 export const DashboardSkeleton = () => {
     return (
@@ -15,35 +16,56 @@ export const DashboardSkeleton = () => {
                 <Skeleton className="h-68 styled-shape rounded-lg p-5" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div className="styled-shape rounded-lg">
-                    <Skeleton className="h-125 w-full styled-shape rounded-lg" />
-                </div>
-
-                <div className="styled-shape rounded-lg">
-                    <Skeleton className="h-125 w-full styled-shape rounded-lg" />
-                </div>
-            </div>
+            <Skeleton className="h-125 w-full styled-shape rounded-lg" />
         </div>
     )
 }
 
-export const ReportSkeleton = () => {
+export const ClientsSkeleton = () => {
     return (
-        <div className="space-y-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {Array.from({ length: 2 }).map((_, index) => (
-                    <div key={index} className="styled-shape rounded-lg">
-                        <Skeleton className="h-80"/>
-                    </div>
+        <div>
+            <div className="flex flex-col md:flex-row gap-3 mb-5 items-stretch md:items-center">
+                <div className="flex items-center gap-2 bg-muted/50 styled-shape rounded-lg px-3.5 py-0.5 border border-border flex-1 max-w-sm">
+                    <Search size={14} className="text-muted-foreground" />
+                    <Input
+                        disabled
+                        noRing
+                        noBorder
+                        placeholder="Search payments..."
+                        className="bg-transparent text-sm text-foreground placeholder:text-muted-foreground flex-1 outline-none"
+                        aria-label="Search all payments"
+                    />
+                </div>
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+                    <Button
+                        disabled
+                        variant="outline"
+                        className="flex items-center gap-2 px-4 py-2 border border-border bg-background hover:bg-muted text-foreground styled-shape rounded-lg text-sm font-bold transition-colors cursor-pointer"
+                    >
+                        <CalendarDays size={14} />
+                        All months
+                        <ChevronDown size={12} className="text-muted-foreground" />
+                    </Button>
+                    <Button
+                        disabled
+                        type="button"
+                        className="flex items-center gap-2 px-4 py-2 border border-border bg-background hover:bg-muted text-foreground styled-shape rounded-lg text-sm font-bold transition-colors cursor-pointer"
+                    >
+                        <Download className="h-4 w-4" />
+                        Export
+                    </Button>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
+                {Array.from({ length: 3 }).map((_, index) => (
+                    <Skeleton key={index} className="h-20 styled-shape rounded-lg p-4"/>
                 ))}
             </div>
 
-            <div className="styled-shape rounded-lg">
-                <Skeleton className="h-35"/>
-            </div>
+            <Skeleton className="h-150"/>
         </div>
-    );
+    )
 }
 
 export const SettingSkeleton = () => {
